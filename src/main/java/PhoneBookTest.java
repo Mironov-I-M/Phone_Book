@@ -37,6 +37,11 @@ public class PhoneBookTest {
     }
     @Test
     void testFindByName() {
-
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("Alice", "123-456");
+        phoneBook.add("Bob", "789-012");
+        assertEquals("123-456", phoneBook.findByName("Alice"));
+        assertEquals("789-012", phoneBook.findByName("Bob"));
+        assertNull(phoneBook.findByName("Charlie"));
     }
 }

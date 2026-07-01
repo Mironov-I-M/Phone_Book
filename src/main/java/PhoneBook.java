@@ -1,9 +1,11 @@
-import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class PhoneBook {
     private Map<String, String> contacts = new HashMap<>();
-
     public int add(String name, String number) {
         if (!contacts.containsKey(name)) {
             contacts.put(name, number);
@@ -19,7 +21,10 @@ public class PhoneBook {
         return null;
     }
     public String findByName(String name) {
-        return null;
+        if (name == null) {
+            return null;
+        }
+        return contacts.get(name);
     }
 
 }
