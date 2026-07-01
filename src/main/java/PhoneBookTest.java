@@ -35,4 +35,8 @@ public class PhoneBookTest {
         phoneBook.add("Alice", "123-456");
         assertNull(phoneBook.findByNumber("789-012"));
     }
+    @Test
+    void testFindByName() {
+
+    }
 }
