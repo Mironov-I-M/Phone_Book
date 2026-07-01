@@ -26,5 +26,8 @@ public class PhoneBook {
         }
         return contacts.get(name);
     }
+    public List<String> printAllNames() {
+        return new ArrayList<>(); // Заглушка
+    }
 
 }

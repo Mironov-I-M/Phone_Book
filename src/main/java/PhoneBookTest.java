@@ -1,4 +1,7 @@
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PhoneBookTest {
@@ -43,5 +46,20 @@ public class PhoneBookTest {
         assertEquals("123-456", phoneBook.findByName("Alice"));
         assertEquals("789-012", phoneBook.findByName("Bob"));
         assertNull(phoneBook.findByName("Charlie"));
+    }
+    @Test
+    void testPrintAllNames_EmptyBook() {
+        PhoneBook phoneBook = new PhoneBook();
+        assertTrue(phoneBook.printAllNames().isEmpty());
+    }
+
+    @Test
+    void testPrintAllNames_SortedAlphabetically() {
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("Bob", "789-012");
+        phoneBook.add("Alice", "123-456");
+        phoneBook.add("Charlie", "345-678");
+        List<String> expectedNames = List.of("Alice", "Bob", "Charlie");
+        assertEquals(expectedNames, phoneBook.printAllNames());
     }
 }
