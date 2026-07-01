@@ -1,8 +1,4 @@
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.*;
 
 public class PhoneBook {
     private Map<String, String> contacts = new HashMap<>();
@@ -27,7 +23,9 @@ public class PhoneBook {
         return contacts.get(name);
     }
     public List<String> printAllNames() {
-        return new ArrayList<>(); // Заглушка
+        List<String> names = new ArrayList<>(contacts.keySet());
+        Collections.sort(names);
+        return names;
     }
 
 }
